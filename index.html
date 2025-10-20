@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Erin's Elegance — Nails & Beauty</title>
+  <meta name="description" content="Erin's Elegance — Cozy, natural nail salon. Book online for mani, pedi and nail art." />
+  <style>
+    /* Colors */
+    :root{
+      --sage: #9AAE9E;
+      --gold: #C9A34A;
+      --black: #0B0B0B;
+      --offwhite: #FBF9F6;
+      --max-width: 1100px;
+      --radius: 18px;
+      --card-shadow: 0 8px 24px rgba(11,11,11,0.08);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:"Inter", system-ui, sans-serif;
+      background: var(--sage);
+      color: var(--black);
+      padding:32px 20px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--max-width)}
+
+    header{
+      display:flex;justify-content:space-between;align-items:center;margin-bottom:30px;
+    }
+    .logo-text{
+      font-family:'Georgia', serif;
+      font-size:24px;font-weight:700;color:var(--offwhite);
+    }
+    nav a{
+      margin-left:20px;text-decoration:none;color:var(--offwhite);font-weight:600;
+    }
+
+    .hero{
+      background: rgba(251,249,246,0.8);
+      border-radius:var(--radius);
+      padding:28px;
+      display:grid;
+      grid-template-columns:1fr 380px;
+      gap:20px;
+      align-items:center;
+      box-shadow:var(--card-shadow);
+    }
+    .hero h2{margin:0;font-size:30px;color:var(--sage);}
+    .hero p{color:rgba(11,11,11,0.7);margin-top:12px;}
+    .chip{background:var(--offwhite);padding:8px 12px;border-radius:10px;box-shadow:0 6px 18px rgba(11,11,11,0.05);font-weight:600;display:inline-block;margin:6px 6px 0 0;}
+
+    .booking-card{
+      background:var(--offwhite);
+      padding:18px;
+      border-radius:14px;
+      box-shadow:0 14px 32px rgba(11,11,11,0.06);
+    }
+    label{display:block;margin-top:10px;font-size:13px;}
+    input, textarea, select{
+      width:100%;padding:10px 12px;border-radius:10px;border:1px solid rgba(11,11,11,0.08);margin-top:6px;font-size:14px;background:transparent;
+    }
+    button{margin-top:12px;padding:12px 14px;border-radius:12px;border:none;cursor:pointer;font-weight:700;}
+    button.primary{background:var(--gold);color:white;}
+    button.secondary{background:transparent;border:2px solid var(--gold);color:var(--black);margin-left:8px;}
+
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px;}
+    .photo{height:120px;border-radius:12px;background:linear-gradient(180deg,#eee,#ddd);display:flex;align-items:center;justify-content:center;color:#888;font-weight:700;}
+
+    footer{margin-top:28px;display:flex;justify-content:space-between;align-items:center;}
+
+    @media(max-width:900px){.hero{grid-template-columns:1fr;}.gallery{grid-template-columns:repeat(2,1fr);}}
+    @media(max-width:520px){body{padding:16px}.gallery{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo-text">Erin's Elegance</div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#book">Book</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h2>Elegant Nails, Effortless Beauty</h2>
+        <p>Welcome to Erin's Elegance — a small, cozy nail studio blending soft, botanical palettes with stylish nail art. Relax, unwind, and leave feeling polished.</p>
+
+        <div id="services">
+          <span class="chip">Classic Manicure</span>
+          <span class="chip">Gel & Shellac</span>
+          <span class="chip">Pedicure</span>
+          <span class="chip">Nail Art</span>
+          <span class="chip">Extensions</span>
+        </div>
+
+        <button class="primary" onclick="document.getElementById('book').scrollIntoView({behavior:'smooth'})">Book now</button>
+      </div>
+
+      <div class="booking-card" id="book">
+        <h3>Quick booking</h3>
+        <p style="margin:0 0 8px 0;color:rgba(11,11,11,0.6);font-size:14px">Fill this and we'll confirm availability by email (coming soon).</p>
+        <form>
+          <label>Name</label>
+          <input type="text" placeholder="e.g. Sarah Jones" />
+          <label>Service</label>
+          <select>
+            <option>Classic Manicure</option>
+            <option>Gel Manicure</option>
+            <option>Pedicure</option>
+            <option>Nail Art</option>
+            <option>Extensions</option>
+          </select>
+          <label>Date</label>
+          <input type="date" />
+          <label>Notes</label>
+          <textarea rows="2" placeholder="Optional"></textarea>
+          <button class="primary" type="button">Submit (coming soon)</button>
+        </form>
+      </div>
+    </section>
+
+    <section style="margin-top:22px">
+      <h3 style="color:var(--offwhite)">Gallery</h3>
+      <p style="color:rgba(11,11,11,0.65);margin-top:6px">Replace these placeholders with real nail photos later.</p>
+      <div class="gallery" id="gallery">
+        <div class="photo">Photo 1</div>
+        <div class="photo">Photo 2</div>
+        <div class="photo">Photo 3</div>
+        <div class="photo">Photo 4</div>
+        <div class="photo">Photo 5</div>
+        <div class="photo">Photo 6</div>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong style="color:var(--offwhite)">Erin's Elegance</strong><br>
+        <span style="color:rgba(251,249,246,0.8);font-size:13px">Small, friendly nail studio — contact details coming soon</span>
+      </div>
+      <div>
+        <a href="#" style="color:var(--offwhite)">Instagram</a>
+        <a href="#" style="color:var(--offwhite)">Facebook</a>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
